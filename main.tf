@@ -5,8 +5,8 @@ provider "aws" {
 resource "aws_vpc" "main" {
   cidr_block = var.vpc_cidr
   tags = {
-    Name = "${var.name_prefix}-vpc"
-  }
+  Name = "${var.name_prefix}-vpc"
+  Owner = "Elbey"
 }
 
 resource "aws_subnet" "main" {
