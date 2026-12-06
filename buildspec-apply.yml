@@ -2,8 +2,10 @@ version: 0.2
 phases:
   install:
     commands:
-      - curl -fsSL https://releases.hashicorp.com/terraform/1.9.8/terraform_1.9.8_linux_amd64.zip -o tf.zip
+      - TFARCH=$(uname -m | sed 's/aarch64/arm64/;s/x86_64/amd64/')
+      - curl -fsSL https://releases.hashicorp.com/terraform/1.9.8/terraform_1.9.8_linux_${TFARCH}.zip -o tf.zip
       - unzip -o tf.zip -d /usr/local/bin/
+      - chmod +x /usr/local/bin/terraform
       - terraform version
   build:
     commands:
